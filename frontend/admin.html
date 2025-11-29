@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Dis Work Tracker</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="navbar">
+            <div class="navbar-brand">Dis Work Tracker - Admin</div>
+            <div class="navbar-user">
+                <span id="user-name">Admin</span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <!-- Main Admin View -->
+            <div id="admin-main">
+                <div class="stats-grid">
+                    <div class="stat-card primary">
+                        <h3>Total Users</h3>
+                        <div class="value" id="total-users">0</div>
+                    </div>
+                    <div class="stat-card success">
+                        <h3>Total 25% Revenue</h3>
+                        <div class="value" id="total-revenue">$0.00</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <h3>Pending Payments</h3>
+                        <div class="value" id="pending-payments">$0.00</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <h3>Received Payments</h3>
+                        <div class="value" id="received-payments">$0.00</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Monthly Income Overview (25%)</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="income-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>All Users</h2>
+                    </div>
+                    <div class="card-body">
+                        <div id="users-loading" class="loading">
+                            <div class="spinner"></div>
+                            <p>Loading users...</p>
+                        </div>
+                        <div id="users-list" class="user-list" style="display: none;"></div>
+                        <div id="users-empty" class="empty-state" style="display: none;">
+                            <h3>No users yet</h3>
+                            <p>Users will appear here once they sign up</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Detail View -->
+            <div id="user-detail" style="display: none;">
+                <button class="back-btn" onclick="showMainView()">
+                    <span>&larr;</span> Back to Users
+                </button>
+
+                <div class="stats-grid">
+                    <div class="stat-card primary">
+                        <h3>User Total Income</h3>
+                        <div class="value" id="user-total-income">$0.00</div>
+                    </div>
+                    <div class="stat-card success">
+                        <h3>25% Amount</h3>
+                        <div class="value" id="user-25-percent">$0.00</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <h3>Pending Payment</h3>
+                        <div class="value" id="user-pending">$0.00</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <h3>Payment Taken</h3>
+                        <div class="value" id="user-taken">$0.00</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 id="user-detail-title">User Income</h2>
+                    </div>
+                    <div class="card-body">
+                        <div id="user-income-loading" class="loading">
+                            <div class="spinner"></div>
+                            <p>Loading income data...</p>
+                        </div>
+                        <div id="user-income-table" class="table-container" style="display: none;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Amount</th>
+                                        <th>25%</th>
+                                        <th>Comment</th>
+                                        <th>URL</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="user-income-tbody"></tbody>
+                            </table>
+                        </div>
+                        <div id="user-income-empty" class="empty-state" style="display: none;">
+                            <h3>No income entries</h3>
+                            <p>This user hasn't added any income yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
